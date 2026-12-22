@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Aurum Signals</title>
+<meta name="claude:search" content="Gold (XAUUSD) trading signal dashboard. Shows BUY, SELL or WAIT with entry, stop loss and take profit, a confidence score, multi-timeframe trend from M1 to H4, a candlestick chart, a risk calculator and a signal log. Has a scalping mode and CSV import. Uses a simulated feed.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Aurum"><meta name="theme-color" content="#101A1F">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EBF0F2;--s1:#fff;--s2:#E1E9EC;--ln:#C8D5DA;--tx:#13232A;--mu:#566F79;--au:#9A6C10;--up:#0C8A63;--dn:#C5352C;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101A1F;--s1:#16242B;--s2:#1E3039;--ln:#2C434E;--tx:#E9EFF1;--mu:#8FA5AE;--au:#E2B455;--up:#38C89C;--dn:#F2655B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101A1F;--s1:#16242B;--s2:#1E3039;--ln:#2C434E;--tx:#E9EFF1;--mu:#8FA5AE;--au:#E2B455;--up:#38C89C;--dn:#F2655B;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,.big,.num{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+header b{font:700 20px "Bricolage Grotesque",sans-serif;color:var(--au)}
+button,input{font:inherit;color:inherit}input{font-size:16px}html{-webkit-text-size-adjust:100%}body{-webkit-tap-highlight-color:transparent}button{touch-action:manipulation;min-height:40px}
+button{background:var(--s2);border:1px solid var(--ln);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--au);outline-offset:2px}
+main{display:grid;gap:12px;padding:0 12px 24px;max-width:1100px;margin:0 auto}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:14px}
+.card h3{margin:0 0 10px;font-size:15px}
+.px{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap}
+.big{font-size:40px;font-weight:700;line-height:1}
+.mu{color:var(--mu);font-size:13px}.up{color:var(--up)}.dn{color:var(--dn)}
+.pill{display:inline-block;border:1px solid var(--ln);border-radius:20px;padding:2px 10px;font-size:12px;color:var(--mu)}
+.seg{display:flex;gap:4px;background:var(--s2);padding:4px;border-radius:10px;overflow-x:auto}
+.seg button{flex:1;border:0;background:none;white-space:nowrap}
+.seg button.on{background:var(--s1);color:var(--au);font-weight:500;box-shadow:0 0 0 1px var(--ln)}
+.seg button:disabled{opacity:.4}
+.sg{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sg h2{margin:2px 0;font-size:44px;line-height:1}
+.sg.B h2{color:var(--up)}.sg.S h2{color:var(--dn)}.sg.W h2{color:var(--mu)}
+.ring{--c:var(--mu);width:84px;height:84px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--c) calc(var(--v)*1%),var(--s2) 0)}
+.B .ring{--c:var(--up)}.S .ring{--c:var(--dn)}
+.ring b{width:64px;height:64px;border-radius:50%;background:var(--s1);display:grid;place-items:center;font:700 22px "Bricolage Grotesque",sans-serif}
+.lv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.lv div{background:var(--s2);border-radius:8px;padding:6px 8px}
+.lv span{display:block;font-size:11px;color:var(--mu)}.lv b{font-size:14px}
+.act{margin-top:10px;padding:8px 10px;border-left:3px solid var(--au);background:var(--s2);border-radius:6px;font-size:13px}
+canvas{width:100%;height:300px;display:block}
+.row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--ln);font-size:14px}
+.row:first-of-type{border-top:0}
+.chip{font-size:12px;padding:1px 8px;border-radius:10px;background:var(--s2);white-space:nowrap}
+.chip.u{color:var(--up)}.chip.d{color:var(--dn)}
+.tfs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}
+.tfs div{background:var(--s2);border-radius:8px;padding:8px 2px}.tfs b{display:block}
+.in{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.in label{font-size:12px;color:var(--mu)}
+.in input{width:100%;background:var(--s2);border:1px solid var(--ln);border-radius:8px;padding:8px}
+.st{display:flex;gap:16px;margin-bottom:6px;font-size:13px}
+small{color:var(--mu);display:block;margin-top:8px;font-size:12px}
+@media(min-width:900px){main{grid-template-columns:1.6fr 1fr;align-items:start}.w{grid-column:1/-1}.big{font-size:52px}canvas{height:380px}}
+@media(prefers-reduced-motion:no-preference){.ring{transition:background .4s}}
+</style></head><body>
+<header><b>Aurum Signals</b><span><button id="al">Alerts off</button> <button id="th">Theme</button></span></header>
+<main>
+<section class="card w"><div class="px"><div><div class="mu">XAUUSD · gold vs US dollar</div><div class="big" id="pr">–</div></div>
+<div style="text-align:right"><div id="dl"></div><span class="pill" id="ss"></span> <span class="pill" id="fd">Connecting…</span></div></div></section>
+<section class="w"><div class="seg" id="md"><button data-m="normal" class="on">Normal</button><button data-m="scalp">Scalp (M1)</button></div>
+<div class="seg" id="tf" style="margin-top:8px"></div></section>
+<section class="card" id="sc"><span class="mu">Connecting to the live gold feed…</span></section>
+<section class="card"><canvas id="ch" aria-label="Candlestick chart with signal levels"></canvas></section>
+<section class="card"><h3>Timeframe alignment</h3><div class="tfs" id="mt"></div><small id="mn"></small></section>
+<section class="card"><h3>Indicator readings</h3><div id="ix"></div></section>
+<section class="card"><h3>Risk calculator</h3><div class="in"><div><label for="bal">Balance ($)</label><input id="bal" type="number" value="1000" min="1"></div><div><label for="rp">Risk per trade (%)</label><input id="rp" type="number" value="1" min="0.1" step="0.1"></div></div><div id="rk"></div></section>
+<section class="card"><h3>Signal log</h3><div class="st" id="stt"></div><div id="lg"><span class="mu">No signals issued yet. The feed is running.</span></div></section>
+<section class="card w"><h3>Data source</h3><div class="in"><div><label for="sy">Deriv symbol (gold: frxXAUUSD)</label><input id="sy" autocapitalize="off" autocorrect="off"></div></div><p class="mu" style="margin:0 0 8px">Live prices come from Deriv, with no login needed. You can also upload your own candles.</p><p class="mu" style="margin:0 0 8px">Upload M1 candles as CSV (MT5 export works) with open, high, low and close columns. At least 300 rows.</p><input type="file" id="fl" accept=".csv,.txt"> <button id="lv">Live feed</button> <button id="dm">Demo feed</button><div id="ms" class="dn" style="margin-top:6px"></div>
+<small>Signals are technical analysis, not financial advice and not a guarantee of results. Gold is volatile and leverage can lose more than you expect. Test on a demo account first. The demo feed is simulated and does not show real market prices.</small></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),TFS={M1:1,M5:5,M15:15,H1:60,H4:240},F=(v,d=2)=>v.toFixed(d);
+let base=[],tf="M15",mode="normal",n=0,sig=null,log=[],dr=0,vol=1,live=false,last=-99,spread=.3,alerts=false,E=null,open0=0,src="deriv",ws=null,st="Connecting…",ac=null,wl=null,eix=0,tmo=null,seen=0,sym=(()=>{try{return localStorage.getItem("sym")||"frxXAUUSD"}catch(e){return"frxXAUUSD"}})();
+const gs=()=>(Math.random()+Math.random()+Math.random()-1.5)*1.6;
+function step(p){vol=Math.max(.5,Math.min(2.6,vol+(Math.random()-.5)*.08));dr=Math.max(-.06,Math.min(.06,dr+(Math.random()-.5)*.02));return p+dr+gs()*.22*vol}
+function seed(){base=[];let p=4200,t=Date.now()-30000*6e4;for(let i=0;i<30000;i++){const o=p;let h=o,l=o;for(let j=0;j<6;j++){p=step(p);h=Math.max(h,p);l=Math.min(l,p)}base.push({t:t+i*6e4,o,h,l,c:p,v:50*vol*(1+Math.random())})}open0=base[base.length-1].c}
+const ema=(a,p)=>{const k=2/(p+1);let e=a[0];return a.map(v=>e=v*k+e*(1-k))};
+function rsi(c,p=14){let g=0,l=0,r=[50];for(let i=1;i<c.length;i++){const d=c[i]-c[i-1],u=Math.max(d,0),w=Math.max(-d,0);if(i<=p){g+=u/p;l+=w/p}else{g=(g*(p-1)+u)/p;l=(l*(p-1)+w)/p}r[i]=l==0?100:100-100/(1+g/l)}return r}
+function agg(k){const m=TFS[k],o=base.length-Math.min(base.length,m*320),r=[];for(let s=base.length-m;s>=o;s-=m){const q=base.slice(s,s+m);r.unshift({t:q[0].t,o:q[0].o,c:q[m-1].c,h:Math.max(...q.map(x=>x.h)),l:Math.min(...q.map(x=>x.l)),v:q.reduce((a,x)=>a+x.v,0)})}return r}
+function an(k){const C=agg(k),c=C.map(x=>x.c),N=c.length,e20=ema(c,20),e50=ema(c,50),e200=ema(c,200),m1=ema(c,12),m2=ema(c,26),ml=m1.map((v,i)=>v-m2[i]),sg=ema(ml,9),h=ml.map((v,i)=>v-sg[i]);
+const rg=C.map((x,i)=>i?Math.max(x.h-x.l,Math.abs(x.h-C[i-1].c),Math.abs(x.l-C[i-1].c)):x.h-x.l),atr=ema(rg,14),sa=ema(rg,14);
+const up=C.map((x,i)=>i?Math.max(x.h-C[i-1].h,0):0),dn=C.map((x,i)=>i?Math.max(C[i-1].l-x.l,0):0);
+const pd=ema(up.map((u,i)=>u>dn[i]?u:0),14).map((v,i)=>100*v/sa[i]),md=ema(dn.map((d,i)=>d>up[i]?d:0),14).map((v,i)=>100*v/sa[i]);
+const adx=ema(pd.map((v,i)=>100*Math.abs(v-md[i])/((v+md[i])||1)),14);
+const K=c.map((v,i)=>{const s=C.slice(Math.max(0,i-13),i+1),hh=Math.max(...s.map(x=>x.h)),ll=Math.min(...s.map(x=>x.l));return 100*(v-ll)/((hh-ll)||1)});
+const bm=[],bu=[],bl=[];c.forEach((v,i)=>{const s=c.slice(Math.max(0,i-19),i+1),m=s.reduce((a,b)=>a+b,0)/s.length,sd=Math.sqrt(s.reduce((a,b)=>a+(b-m)**2,0)/s.length);bm[i]=m;bu[i]=m+2*sd;bl[i]=m-2*sd});
+const w=C.slice(-60),vw=w.reduce((a,x)=>a+(x.h+x.l+x.c)/3*x.v,0)/w.reduce((a,x)=>a+x.v,0),i=N-1,p=c[i];
+return{C,n:N,p,e20,e50,e200,hist:h,rsi:rsi(c)[i],k:K[i],d:(K[i]+K[i-1]+K[i-2])/3,adx:adx[i],pd:pd[i],md:md[i],atr:atr[i],bm,bu,bl,vw,
+t:e20[i]>e50[i]&&p>e50[i]?1:e20[i]<e50[i]&&p<e50[i]?-1:0}}
+function sess(){const h=new Date().getUTCHours();return h<7?["Asian session",.85]:h<12?["London session",1]:h<16?["London–New York overlap",1.1]:h<21?["New York session",1]:["Off-hours",.75]}
+function evaluate(){const A={};for(const k in TFS)A[k]=an(k);
+const ent=mode=="scalp"?"M1":tf,a=A[ent],hi=mode=="scalp"?["M5","M15"]:Object.keys(TFS).filter(k=>TFS[k]>TFS[ent]).slice(0,2),V=[];let s=0;
+const add=(nm,rd,v)=>{s+=v;V.push([nm,rd,v])},i=a.n-1;
+add("EMA 20/50/200",a.e20[i]>a.e50[i]?(a.p>a.e200[i]?"Stacked up":"Mixed"):(a.p<a.e200[i]?"Stacked down":"Mixed"),(a.e20[i]>a.e50[i]?1:-1)+(a.p>a.e200[i]?1:-1));
+if(hi.length){const t=hi.reduce((x,k)=>x+A[k].t,0)/hi.length;add("Higher timeframes",hi.join(" + "),t*2)}
+const mh=a.hist[i],mp=a.hist[i-1];add("MACD histogram",F(mh,3),mh>0?(mh>mp?1:.5):(mh<mp?-1:-.5));
+add("RSI 14",F(a.rsi,1),a.rsi>70?-.5:a.rsi<30?.5:a.rsi>52?.5:a.rsi<48?-.5:0);
+add("Stochastic",F(a.k,0)+" / "+F(a.d,0),a.k>a.d&&a.k<80?.5:a.k<a.d&&a.k>20?-.5:0);
+add("VWAP",F(a.vw),a.p>a.vw?1:-1);
+add("Bollinger bands",a.p>a.bu[i]?"Above upper":a.p<a.bl[i]?"Below lower":a.p>a.bm[i]?"Upper half":"Lower half",a.p>a.bu[i]?-.5:a.p<a.bl[i]?.5:a.p>a.bm[i]?.5:-.5);
+let note="";if(a.adx<18){s*=.5;note="Market is ranging (ADX under 18), so confidence is reduced. "}else if(a.adx>25)s+=Math.sign(s)*.5;
+V.push(["ADX trend strength",F(a.adx,0)+(a.adx>25?" strong":a.adx<18?" weak":" moderate"),a.adx>25?Math.sign(s):0]);
+V.push(["ATR 14 (volatility)","$"+F(a.atr),0]);
+const[sn,fc]=sess();let d=s>=3?1:s<=-3?-1:0;const conf=Math.round(Math.min(96,Math.abs(s)/7*100*fc));
+if(mode=="scalp"&&a.atr<spread*3){d=0;note+="Volatility is too low compared with the spread for a scalp. "}
+const m=mode=="scalp"?{sl:1,a:1.2,b:2}:{sl:1.5,a:1.5,b:3},sd=Math.max(a.atr*m.sl,spread*2),P=a.p;
+const lv=d?{entry:P,sl:P-d*sd,tp1:P+d*sd*m.a,tp2:P+d*sd*m.b,rr1:m.a,rr2:m.b}:null;
+return{A,a,ent,hi,V,d,conf,s,note,lv,sn,P}}
+function notify(){if(alerts){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator();o.connect(ac.destination);o.frequency.value=880;o.start();o.stop(ac.currentTime+.25)}catch(e){}navigator.vibrate&&navigator.vibrate(200)}}
+function fin(res,r){sig.done=1;log.unshift({...sig,res,r});log=log.slice(0,30)}
+function manage(){const P=E.P;
+if(sig&&!sig.done){const b=sig.d>0;if(b?P<=sig.sl:P>=sig.sl)fin("loss",-1);else if(b?P>=sig.tp1:P<=sig.tp1)fin("win",sig.rr1)}
+if(E.d&&E.conf>=55){if(sig&&!sig.done&&sig.d!=E.d&&E.conf>=70)fin("reversed",0);
+if((!sig||sig.done)&&n-last>30){sig={...E.lv,d:E.d,conf:E.conf,ent:E.ent};last=n;notify()}}}
+function render(){const a=E.a,P=E.P,dl=P-open0;$("#pr").textContent=F(P);$("#dl").innerHTML=`<span class="${dl>=0?"up":"dn"}">${dl>=0?"+":""}${F(dl)} (${F(dl/open0*100)}%)</span> <span class="mu">spread ${F(spread)}</span>`;
+$("#ss").textContent=E.sn;$("#fd").textContent=src=="demo"?"Demo (fake prices)":src=="csv"?"Your CSV data":stale()?"No new data · signals paused":st;
+const cl=E.d>0?"B":E.d<0?"S":"W",lb=E.d>0?"BUY":E.d<0?"SELL":"WAIT",act=sig&&!sig.done,L=act?sig:E.lv;
+$("#sc").innerHTML=`<div class="sg ${cl}"><div><span class="mu">${E.ent} entry · ${mode=="scalp"?"Scalp":"Normal"} mode</span><h2>${lb}</h2><span class="mu">${E.note||(E.d?"Trend, momentum and price level agree.":"Not enough agreement between indicators. Stay out.")}</span></div><div class="ring" style="--v:${E.conf}"><b>${E.conf}</b></div></div>`+
+(L?`<div class="lv"><div><span>Entry</span><b>${F(L.entry)}</b></div><div><span>Stop</span><b class="dn">${F(L.sl)}</b></div><div><span>Target 1</span><b class="up">${F(L.tp1)}</b></div><div><span>Target 2</span><b class="up">${F(L.tp2)}</b></div><div><span>Reward:risk</span><b>${L.rr1}–${L.rr2}</b></div></div>`:"")+
+(act?`<div class="act">Open ${sig.d>0?"BUY":"SELL"} from ${F(sig.entry)} · now ${F(P)} · ${sig.d*(P-sig.entry)>=0?"in profit":"in drawdown"} ${F(Math.abs(P-sig.entry))}</div>`:E.d&&E.conf<55?`<div class="act">Setup is forming, but confidence is under 55, so no trade is issued yet.</div>`:"");
+$("#mt").innerHTML=Object.keys(TFS).map(k=>{const t=E.A[k].t;return`<div><span class="mu">${k}</span><b class="${t>0?"up":t<0?"dn":"mu"}">${t>0?"Up":t<0?"Down":"Flat"}</b></div>`}).join("");
+$("#mn").textContent=E.hi.length?`Higher timeframes used for this signal: ${E.hi.join(" and ")}.`:"";
+$("#ix").innerHTML=E.V.map(v=>`<div class="row"><span>${v[0]}</span><span>${v[1]} <span class="chip ${v[2]>0?"u":v[2]<0?"d":""}">${v[2]>0?"Bullish":v[2]<0?"Bearish":"Neutral"}</span></span></div>`).join("");
+risk(L);const w=log.filter(x=>x.res=="win").length,ls=log.filter(x=>x.res=="loss").length,R=log.reduce((x,y)=>x+y.r,0);
+$("#stt").innerHTML=`<span>Win rate <b>${w+ls?Math.round(w/(w+ls)*100):0}%</b></span><span>Net <b class="${R>=0?"up":"dn"}">${R>=0?"+":""}${F(R,1)}R</b></span><span>Trades <b>${log.length}</b></span>`;
+if(log.length)$("#lg").innerHTML=log.slice(0,8).map(x=>`<div class="row"><span>${x.d>0?"BUY":"SELL"} ${x.ent} @ ${F(x.entry)}</span><span><span class="chip ${x.res=="win"?"u":x.res=="loss"?"d":""}">${x.res} ${x.r>0?"+":""}${F(x.r,1)}R</span></span></div>`).join("")}
+function risk(L){const b=+$("#bal").value||0,r=+$("#rp").value||0,$r=b*r/100;if(!L){$("#rk").innerHTML=`<span class="mu">Levels appear when a BUY or SELL setup forms.</span>`;return}
+const sd=Math.abs(L.entry-L.sl),lot=$r/(sd*100);$("#rk").innerHTML=`<div class="row"><span>Money at risk</span><b>$${F($r)}</b></div><div class="row"><span>Stop distance</span><b>$${F(sd)}</b></div><div class="row"><span>Lot size (1 lot = 100 oz)</span><b>${F(lot,3)}</b></div><div class="row"><span>Reward at target 1</span><b class="up">$${F($r*L.rr1)}</b></div>`}
+function draw(){const cv=$("#ch"),r=cv.getBoundingClientRect(),D=devicePixelRatio||1;cv.width=r.width*D;cv.height=r.height*D;const x=cv.getContext("2d");x.scale(D,D);
+const W=r.width,H=r.height,a=E.a,N=Math.min(70,a.n),s=a.n-N,V=a.C.slice(s),css=getComputedStyle(document.documentElement),co=k=>css.getPropertyValue(k).trim(),act=sig&&!sig.done,L=act?sig:E.lv;
+let hi=Math.max(...V.map(v=>v.h)),lo=Math.min(...V.map(v=>v.l));if(L){hi=Math.max(hi,L.entry,L.sl,L.tp1,L.tp2);lo=Math.min(lo,L.entry,L.sl,L.tp1,L.tp2)}
+const pd=(hi-lo)*.05;hi+=pd;lo-=pd;const AW=54,y=v=>8+(H-16)*(1-(v-lo)/(hi-lo)),cw=(W-AW)/N,X=i=>i*cw+cw/2;
+x.font="11px 'IBM Plex Sans',sans-serif";x.strokeStyle=co("--ln");x.fillStyle=co("--mu");x.lineWidth=1;
+for(let i=0;i<5;i++){const v=lo+(hi-lo)*i/4;x.beginPath();x.moveTo(0,y(v));x.lineTo(W-AW,y(v));x.stroke();x.fillText(F(v),W-AW+6,y(v)+4)}
+const ln=(arr,c,dash)=>{x.beginPath();x.strokeStyle=c;x.setLineDash(dash||[]);arr.slice(s).forEach((v,i)=>i?x.lineTo(X(i),y(v)):x.moveTo(X(i),y(v)));x.stroke();x.setLineDash([])};
+x.lineWidth=1;ln(a.bu,co("--ln"));ln(a.bl,co("--ln"));
+V.forEach((c,i)=>{const u=c.c>=c.o;x.strokeStyle=x.fillStyle=u?co("--up"):co("--dn");x.beginPath();x.moveTo(X(i),y(c.h));x.lineTo(X(i),y(c.l));x.stroke();x.fillRect(X(i)-cw*.35,Math.min(y(c.o),y(c.c)),cw*.7,Math.max(1,Math.abs(y(c.o)-y(c.c))))});
+x.lineWidth=1.6;ln(a.e20,co("--au"));ln(a.e50,co("--mu"));x.lineWidth=1;
+x.strokeStyle=co("--tx");x.globalAlpha=.5;x.setLineDash([2,3]);x.beginPath();x.moveTo(0,y(a.vw));x.lineTo(W-AW,y(a.vw));x.stroke();x.setLineDash([]);x.globalAlpha=1;
+if(L)[["Entry",L.entry,"--tx"],["SL",L.sl,"--dn"],["TP1",L.tp1,"--up"],["TP2",L.tp2,"--up"]].forEach(q=>{x.strokeStyle=x.fillStyle=co(q[2]);x.setLineDash([5,4]);x.beginPath();x.moveTo(0,y(q[1]));x.lineTo(W-AW,y(q[1]));x.stroke();x.setLineDash([]);x.fillText(q[0],4,y(q[1])-3)});
+x.fillStyle=co("--au");x.fillText("EMA20",4,H-4);x.fillStyle=co("--mu");x.fillText("EMA50 · dotted: VWAP · grey: Bollinger",44,H-4)}
+function run(){E=evaluate();if(!stale())manage();render();draw()}
+function tick(){if(!live)return;const c=base[base.length-1];n++;const p=step(c.c);
+if(n%20==0){base.push({t:c.t+6e4,o:c.c,h:Math.max(c.c,p),l:Math.min(c.c,p),c:p,v:10});base.shift()}else{c.c=p;c.h=Math.max(c.h,p);c.l=Math.min(c.l,p);c.v+=2}
+spread=+(.18+.1*vol+Math.random()*.05).toFixed(2);run()}
+const stale=()=>src=="deriv"&&base.length>0&&Date.now()-base[base.length-1].t>18e4;
+function closeWs(){try{ws&&(ws.onclose=null,ws.close())}catch(e){}ws=null;clearTimeout(tmo)}
+function connect(){closeWs();if(src!="deriv")return;
+const U=["wss://ws.derivws.com/websockets/v3?app_id=1089","wss://ws.binaryws.com/websockets/v3?app_id=1089","wss://api.derivws.com/trading/v1/options/ws/public"];let got=0;
+st="Connecting…";$("#fd").textContent=st;const w=ws=new WebSocket(U[eix%U.length]);
+const retry=(m,ms)=>{st=m;$("#fd").textContent=m;if(!got)eix++;tmo=setTimeout(connect,ms)};
+w.onopen=()=>w.send(JSON.stringify({ticks_history:sym,adjust_start_time:1,count:5000,end:"latest",granularity:60,style:"candles",subscribe:1}));
+w.onmessage=e=>{const m=JSON.parse(e.data);
+if(m.error){w.onclose=null;w.close();const t=m.error.message||"Feed error";$("#ms").textContent="Deriv says: "+t;if(/symbol/i.test(t)){st="Symbol not available";$("#fd").textContent=st;return}retry("Feed error",4000);return}
+if(m.msg_type=="candles"&&m.candles){base=m.candles.map(c=>({t:c.epoch*1e3,o:+c.open,h:+c.high,l:+c.low,c:+c.close,v:1}));got=1;open0=base[Math.max(0,base.length-1440)].c;st="Live · Deriv";$("#ms").textContent="";if(!seen){sig=null;log=[];seen=1}run()}
+if(m.msg_type=="ohlc"&&base.length){const o=m.ohlc,t=o.open_time*1e3,c=base[base.length-1],q={t,o:+o.open,h:+o.high,l:+o.low,c:+o.close,v:1};if(t==c.t)base[base.length-1]=q;else if(t>c.t){base.push(q);base.shift()}n++;run()}};
+w.onclose=()=>retry(got?"Reconnecting…":"Trying another server…",got?2000:1000);
+setTimeout(()=>{if(!got&&ws===w)w.close()},9000)}
+function csv(t){const L=t.trim().split(/\r?\n/),sp=/[,;\t]/,hd=L[0].split(sp).map(s=>s.replace(/[<>"]/g,"").trim().toLowerCase());let ix;
+if(/[a-z]/.test(L[0])){ix={o:hd.findIndex(h=>h.includes("open")),h:hd.findIndex(h=>h.includes("high")),l:hd.findIndex(h=>h.includes("low")),c:hd.findIndex(h=>h.includes("close")),v:hd.findIndex(h=>h.includes("vol"))};L.shift()}else ix={o:1,h:2,l:3,c:4,v:5};
+if([ix.o,ix.h,ix.l,ix.c].some(v=>v<0))return"Could not find open, high, low and close columns.";
+const R=L.map(l=>l.split(sp)).map(q=>({o:+q[ix.o],h:+q[ix.h],l:+q[ix.l],c:+q[ix.c],v:ix.v>=0&&+q[ix.v]?+q[ix.v]:1})).filter(q=>q.c>0&&q.h>0);
+if(R.length<300)return"Need at least 300 valid rows. Found "+R.length+".";
+const t0=Date.now()-R.length*6e4;R.forEach((q,i)=>q.t=t0+i*6e4);base=R;open0=R[0].c;live=false;src="csv";closeWs();return""}
+function setup(){$("#tf").innerHTML=Object.keys(TFS).map(k=>`<button data-t="${k}" class="${k==tf?"on":""}">${k}</button>`).join("");
+$("#tf").onclick=e=>{const t=e.target.dataset.t;if(t){tf=t;sync();run()}};
+$("#md").onclick=e=>{const m=e.target.dataset.m;if(m){mode=m;sync();run()}};
+$("#th").onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).colorScheme=="dark";r.dataset.theme=d?"light":"dark";draw()};
+$("#al").onclick=e=>{alerts=!alerts;e.target.textContent=alerts?"Alerts on":"Alerts off";if(alerts){notify();try{navigator.wakeLock.request("screen").then(l=>wl=l)}catch(x){}}else if(wl){wl.release();wl=null}};
+$("#bal").oninput=$("#rp").oninput=()=>E&&risk(sig&&!sig.done?sig:E.lv);
+$("#fl").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const m=csv(t);$("#ms").textContent=m;if(!m){sig=null;log=[];run()}})};
+$("#dm").onclick=()=>{closeWs();src="demo";seed();live=true;sig=null;log=[];$("#ms").textContent="";run()};
+$("#lv").onclick=()=>{src="deriv";live=false;seen=0;eix=0;$("#ms").textContent="";connect()};
+$("#sy").value=sym;$("#sy").onchange=e=>{sym=e.target.value.trim();try{localStorage.setItem("sym",sym)}catch(x){}seen=0;eix=0;if(src=="deriv")connect()};
+addEventListener("resize",()=>E&&draw())}
+function sync(){document.querySelectorAll("#tf button").forEach(b=>{b.classList.toggle("on",b.dataset.t==(mode=="scalp"?"M1":tf));b.disabled=mode=="scalp"});document.querySelectorAll("#md button").forEach(b=>b.classList.toggle("on",b.dataset.m==mode))}
+setup();sync();connect();setInterval(tick,700);setInterval(()=>E&&render(),5000);document.addEventListener("visibilitychange",()=>{if(document.hidden)return;if(alerts&&wl&&wl.released){try{navigator.wakeLock.request("screen").then(l=>wl=l)}catch(x){}}if(src=="deriv"&&(!ws||ws.readyState>1))connect()});
+</script></body></html>
