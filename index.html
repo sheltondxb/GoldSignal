@@ -51,15 +51,16 @@ canvas{width:100%;height:300px;display:block;touch-action:pan-y}
 small{color:var(--mu);display:block;margin-top:8px;font-size:12px}
 @media(min-width:900px){main{grid-template-columns:1.6fr 1fr;align-items:start}.w{grid-column:1/-1}.big{font-size:52px}canvas{height:380px}}
 @media(prefers-reduced-motion:no-preference){.ring{transition:background .4s}}
-button{min-height:44px}input{font-size:16px}html{-webkit-text-size-adjust:100%}body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}#al.on{background:color-mix(in srgb,var(--up) 22%,var(--s2));border-color:var(--up);color:var(--up);font-weight:500}#al.off{background:color-mix(in srgb,var(--dn) 18%,var(--s2));border-color:var(--dn);color:var(--dn)}#th{font-size:18px;padding:0 12px}.src{display:flex;gap:6px}.src button.on{background:var(--up);border-color:var(--up);color:var(--bg);font-weight:500}.pill.g{color:var(--up);border-color:var(--up)}.zb{display:flex;gap:6px;justify-content:flex-end;margin-bottom:6px}.zb button{min-height:36px;min-width:40px;padding:0 10px}select{font-size:16px;background:var(--s2);border:1px solid var(--ln);border-radius:8px;padding:8px;color:inherit;min-height:44px;flex:2}.src>*{flex:1}.src>select{flex:2}#bq{height:120px;display:none}.bt{width:100%;border-collapse:collapse;font-size:13px}.bt td,.bt th{padding:4px 6px;text-align:right;border-top:1px solid var(--ln)}.bt th{color:var(--mu);font-weight:400}.bt td:first-child,.bt th:first-child{text-align:left}</style></head><body>
+button{min-height:44px}input{font-size:16px}html{-webkit-text-size-adjust:100%}body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}#al.on{background:color-mix(in srgb,var(--up) 22%,var(--s2));border-color:var(--up);color:var(--up);font-weight:500}#al.off{background:color-mix(in srgb,var(--dn) 18%,var(--s2));border-color:var(--dn);color:var(--dn)}#th{font-size:18px;padding:0 12px}.src{display:flex;gap:6px}.src button.on{background:var(--up);border-color:var(--up);color:var(--bg);font-weight:500}.pill.g{color:var(--up);border-color:var(--up)}.zb{display:flex;gap:6px;justify-content:flex-end;margin-bottom:6px}.zb button{min-height:36px;min-width:40px;padding:0 10px}select{font-size:16px;background:var(--s2);border:1px solid var(--ln);border-radius:8px;padding:8px;color:inherit;min-height:44px;flex:2}.src>*{flex:1}.src>select{flex:2}#bq{height:120px;display:none}.bt{width:100%;border-collapse:collapse;font-size:13px}.bt td,.bt th{padding:4px 6px;text-align:right;border-top:1px solid var(--ln)}.bt th{color:var(--mu);font-weight:400}.bt td:first-child,.bt th:first-child{text-align:left}.lp{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:8px;font-size:14px}.lp input{width:18px;height:18px;vertical-align:-3px;margin-right:6px}.zb{flex-wrap:wrap}#ft{display:none;padding:2px}.fs{position:fixed;inset:0;z-index:50;border-radius:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 6px) 8px calc(env(safe-area-inset-bottom,0px) + 6px);background:var(--s1)}.fs canvas{flex:1;height:auto;min-height:0}.fs #ft{display:flex}.fs .zb{margin-bottom:4px;justify-content:space-between}body.nf{overflow:hidden}@media(orientation:landscape) and (max-height:500px){.fs .zb button{min-height:32px}}</style></head><body>
 <header><b>Aurum Signals</b><span><button id="al" class="off">Alerts OFF</button> <button id="th" aria-label="Toggle theme">🌙</button></span></header>
 <main>
 <section class="card w"><div class="px"><div><div class="mu">XAUUSD · gold vs US dollar</div><div class="big" id="pr">–</div></div>
 <div style="text-align:right"><div id="dl"></div><span class="pill" id="ss"></span> <span class="pill" id="fd">Simulated feed</span></div></div></section>
-<section class="w"><div class="seg" id="md"><button data-m="normal" class="on">Normal</button><button data-m="scalp">Scalp (M1)</button></div>
+<section class="w"><div class="seg" id="md" hidden><button data-m="normal" class="on">Normal</button></div>
 <div class="seg" id="tf" style="margin-top:8px"></div></section>
 <section class="card" id="sc"></section>
-<section class="card"><div class="zb"><button id="zi" aria-label="Zoom in">＋</button><button id="zo" aria-label="Zoom out">－</button><button id="zr">Live ▸</button></div><canvas id="ch" aria-label="Candlestick chart with signal levels"></canvas></section>
+<section class="card" id="cc"><div class="zb"><span class="seg" id="ft"></span><button id="ly">Layers</button><button id="zi" aria-label="Zoom in">＋</button><button id="zo" aria-label="Zoom out">－</button><button id="zr">Live ▸</button><button id="fsb">Full screen</button></div><div id="lp" class="lp" hidden><label><input type="checkbox" data-l="zones" checked>Levels</label><label><input type="checkbox" data-l="prof" checked>Volume profile</label><label><input type="checkbox" data-l="fp" checked>Footprint</label><label><input type="checkbox" data-l="ema" checked>EMA, VWAP, bands</label></div><canvas id="ch" aria-label="Candlestick chart with signal levels"></canvas></section>
+<section class="card"><h3>Level changes</h3><div id="lc" class="mu">Watching for new and broken levels…</div></section>
 <section class="card"><h3>Timeframe alignment</h3><div class="tfs" id="mt"></div><small id="mn"></small></section>
 <section class="card"><h3>Indicator readings</h3><div id="ix"></div></section>
 <section class="card"><h3>Risk calculator</h3><div class="in"><div><label for="bal">Balance ($)</label><input id="bal" type="number" value="1000" min="1"></div><div><label for="rp">Risk per trade (%)</label><input id="rp" type="number" value="1" min="0.1" step="0.1"></div></div><div id="rk"></div></section>
@@ -70,7 +71,7 @@ button{min-height:44px}input{font-size:16px}html{-webkit-text-size-adjust:100%}b
 </main>
 <script>
 const $=s=>document.querySelector(s),TFS={M1:1,M5:5,M15:15,H1:60,H4:240},F=(v,d=2)=>v.toFixed(d);
-let base=[],tf="M15",mode="normal",n=0,sig=null,log=[],dr=0,vol=1,live=false,src="Connecting…",ws=null,att=0,tm=null,bx=null,okEP=null,btRun=0,vis=70,off=0,dp=null,lt=0,last=-99,spread=.3,alerts=false,E=null,open0=0;
+let base=[],tf="M15",mode="normal",n=0,sig=null,log=[],dr=0,vol=1,live=false,src="Connecting…",ws=null,att=0,tm=null,bx=null,okEP=null,btRun=0,tk=[],hd=0,LY={zones:1,prof:1,fp:1,ema:1},ZS=[],EV=[],tch={},fs=0,vis=70,off=0,dp=null,lt=0,last=-99,spread=.3,alerts=false,E=null,open0=0;
 const gs=()=>(Math.random()+Math.random()+Math.random()-1.5)*1.6;
 function step(p){vol=Math.max(.5,Math.min(2.6,vol+(Math.random()-.5)*.08));dr=Math.max(-.06,Math.min(.06,dr+(Math.random()-.5)*.02));return p+dr+gs()*.22*vol}
 function seed(){base=[];let p=4200,t=Date.now()-30000*6e4;for(let i=0;i<30000;i++){const o=p;let h=o,l=o;for(let j=0;j<6;j++){p=step(p);h=Math.max(h,p);l=Math.min(l,p)}base.push({t:t+i*6e4,o,h,l,c:p,v:50*vol*(1+Math.random())})}open0=base[base.length-1].c}
@@ -88,6 +89,35 @@ const w=C.slice(-60),vw=w.reduce((a,x)=>a+(x.h+x.l+x.c)/3*x.v,0)/w.reduce((a,x)=
 return{C,n:N,p,e20,e50,e200,hist:h,rsi:rsi(c)[i],k:K[i],d:(K[i]+K[i-1]+K[i-2])/3,adx:adx[i],pd:pd[i],md:md[i],atr:atr[i],bm,bu,bl,vw,
 t:e20[i]>e50[i]&&p>e50[i]?1:e20[i]<e50[i]&&p<e50[i]?-1:0}}
 function sess(h=new Date().getUTCHours()){return h<7?["Asian session",.85]:h<12?["London session",1]:h<16?["London–New York overlap",1.1]:h<21?["New York session",1]:["Off-hours",.75]}
+const nice=v=>{const p=10**Math.floor(Math.log10(v)),f=v/p;return(f<1.5?1:f<3.5?2:f<7.5?5:10)*p},lb=t=>{let a=0,b=tk.length;while(a<b){const m=a+b>>1;tk[m].t<t?a=m+1:b=m}return a};
+let zc={k:"",z:[]};
+function zonesFor(B,at){const key=B[0].t+"|"+Math.floor(B[B.length-1].t/9e5);if(zc.k==key)return zc.z;const pts=[],P=B[B.length-1].c;at=at||2;
+for(const[k,fr,w,hl]of[["M15",3,1,300],["H1",3,2,150],["H4",2,3,60]]){const C=agg(k);if(C.length<fr*2+4)continue;const ta=C.slice(-20).reduce((q,x)=>q+x.h-x.l,0)/Math.min(20,C.length)||1;
+for(let i=fr;i<C.length-fr;i++){let h=1,l=1;for(let j=i-fr;j<=i+fr;j++){if(C[j].h>C[i].h)h=0;if(C[j].l<C[i].l)l=0}const rec=Math.exp(-(C.length-i)/hl),nx=C.slice(i+1,i+9);
+if(h)pts.push({p:C[i].h,w:w*rec*(.6+Math.min(1.4,(C[i].h-Math.min(C[i].h,...nx.map(x=>x.l)))/ta)),t:k});
+if(l)pts.push({p:C[i].l,w:w*rec*(.6+Math.min(1.4,(Math.max(C[i].l,...nx.map(x=>x.h))-C[i].l)/ta)),t:k})}}
+const Bq=B.slice(-9000),d0=Math.floor(B[B.length-1].t/864e5);for(let q=1;q<=5;q++){const D=Bq.filter(x=>Math.floor(x.t/864e5)==d0-q);if(D.length>600){pts.push({p:Math.max(...D.map(x=>x.h)),w:2.4,t:"PDH"},{p:Math.min(...D.map(x=>x.l)),w:2.4,t:"PDL"});break}}
+for(let r=Math.floor((P-70)/50)*50;r<=P+70;r+=50)pts.push({p:r,w:r%100?.8:1.5,t:"RND"});
+const W2=B.slice(-2880),lo=Math.min(...W2.map(x=>x.l)),hi=Math.max(...W2.map(x=>x.h)),rows=Math.max(10,Math.round((hi-lo)/.5)),bs=(hi-lo)/rows||1,v=new Array(rows).fill(0);
+W2.forEach(c=>{const a=Math.max(0,Math.floor((c.l-lo)/bs)),b=Math.min(rows-1,Math.floor((c.h-lo)/bs)),w=1/(b-a+1);for(let r=a;r<=b;r++)v[r]+=w});const mv=Math.max(...v)||1;
+v.forEach((q,r)=>{if(q>mv*.55&&q>=(v[r-1]||0)&&q>=(v[r+1]||0))pts.push({p:lo+(r+.5)*bs,w:1.3*q/mv,t:"VOL"})});
+const h=Math.max(.6,at*.5),mn=Math.min(...pts.map(x=>x.p))-h,mx=Math.max(...pts.map(x=>x.p))+h,st=h/3,n=Math.ceil((mx-mn)/st)+1,den=new Array(n).fill(0);
+pts.forEach(q=>{const c=Math.round((q.p-mn)/st),sp=Math.ceil(3*h/st);for(let g=Math.max(0,c-sp);g<=Math.min(n-1,c+sp);g++){const u=(mn+g*st-q.p)/h;den[g]+=q.w*Math.exp(-u*u/2)}});
+const pk=[];for(let g=1;g<n-1;g++)if(den[g]>=den[g-1]&&den[g]>den[g+1])pk.push({c:mn+g*st,d:den[g]});pk.sort((a,b)=>b.d-a.d);const mD=pk.length?pk[0].d:1,Z=[];
+for(const q of pk){if(Z.some(z=>Math.abs(z.c-q.c)<h*1.3))continue;const sc=100*q.d/mD;if(sc<14||Math.abs(q.c-P)>at*14)continue;
+const nr=pts.filter(x=>Math.abs(x.p-q.c)<=h),tf2=[...new Set(nr.map(x=>x.t))].filter(t=>t!="RND"&&t!="VOL").join(" ");
+Z.push({c:q.c,lo:q.c-h*.8,hi:q.c+h*.8,sc,dots:sc>=60?3:sc>=30?2:1,tfs:(tf2+(nr.some(x=>x.t=="VOL")?" VOL":"")+(nr.some(x=>x.t=="RND")?" RND":"")).trim()})}
+zc={k:key,z:Z.slice(0,12)};return zc.z}
+function refine(d,P,sd,atr,Z,m){const o={sl:P-d*sd,tp1:P+d*sd*m.a,tp2:P+d*sd*m.b,conf:0,block:0,note:""};if(!Z||!Z.length)return o;
+const nr=(p,q)=>Math.abs(p.c-P)-Math.abs(q.c-P),ah=Z.filter(z=>d>0?z.lo>P:z.hi<P).sort(nr),bh=Z.filter(z=>d>0?z.hi<P:z.lo>P).sort(nr),ed=z=>Math.abs(P-(d>0?z.lo:z.hi));
+const sb=bh.find(z=>z.dots>=2&&ed(z)>=sd*.7&&ed(z)<=sd*2);if(sb){o.sl=d>0?sb.lo-atr*.15:sb.hi+atr*.15;o.conf+=6;o.note+="Stop is placed beyond the level at "+F(sb.c)+". "}
+const rk=Math.abs(P-o.sl),n1=ah[0];o.tp1=P+d*rk*m.a;o.tp2=P+d*rk*m.b;
+if(n1&&n1.dots>=2){const room=ed(n1);if(room<rk){if(n1.dots==3){o.block=1;o.note+="Blocked: strong level at "+F(n1.c)+" is too close ahead. "}else{o.conf-=10;o.note+="Level at "+F(n1.c)+" is close ahead. "}}
+else{o.tp1=d>0?n1.lo-atr*.1:n1.hi+atr*.1;const n2=ah.find(z=>z!==n1&&z.dots>=2&&Math.abs(z.c-P)>room+atr*.5);if(n2)o.tp2=d>0?n2.lo-atr*.1:n2.hi+atr*.1}}
+if(Math.abs(o.tp1-P)<rk*.9)o.tp1=P+d*rk*m.a;if(Math.abs(o.tp2-P)<=Math.abs(o.tp1-P))o.tp2=P+d*rk*m.b;return o}
+function updZ(P,Z){Z.forEach(z=>{const o=ZS.find(q=>Math.abs(q.c-z.c)<(z.hi-z.lo)*.6),ty=P>z.hi?"S":P<z.lo?"R":(o?o.ty:(P>z.c?"S":"R")),nm=q=>q=="S"?"support":"resistance";let c2=o;
+if(!c2){if(ZS.init)EV.unshift({t:Date.now(),x:"New "+nm(ty)+" "+F(z.c)+" ("+(z.tfs||"levels")+")"});ZS.push(c2={c:z.c,ty})}else if(c2.ty!=ty)EV.unshift({t:Date.now(),x:F(z.c)+" "+nm(c2.ty)+" broken, now "+nm(ty)});
+c2.c=z.c;c2.ty=ty;z.ty=ty;if(z.dots>=2&&P>=z.lo&&P<=z.hi){const k=Math.round(z.c),t=Date.now();if(!tch[k]||t-tch[k]>6e5){tch[k]=t;if(ZS.init){EV.unshift({t,x:"Price at "+nm(ty)+" "+F(z.c)});notify()}}}});EV.length=Math.min(EV.length,8);ZS.init=1}
 function evaluate(fast){const ent=mode=="scalp"?"M1":tf,hi=mode=="scalp"?["M5","M15"]:Object.keys(TFS).filter(k=>TFS[k]>TFS[ent]).slice(0,2),A={};for(const k in TFS)if(!fast||k==ent||hi.includes(k))A[k]=an(k);
 const a=A[ent],V=[];let s=0;
 const add=(nm,rd,v)=>{s+=v;V.push([nm,rd,v])},i=a.n-1;
@@ -101,12 +131,12 @@ add("Bollinger bands",a.p>a.bu[i]?"Above upper":a.p<a.bl[i]?"Below lower":a.p>a.
 let note="";if(a.adx<18){s*=.5;note="Market is ranging (ADX under 18), so confidence is reduced. "}else if(a.adx>25)s+=Math.sign(s)*.5;
 V.push(["ADX trend strength",F(a.adx,0)+(a.adx>25?" strong":a.adx<18?" weak":" moderate"),a.adx>25?Math.sign(s):0]);
 V.push(["ATR 14 (volatility)","$"+F(a.atr),0]);
-const[sn,fc]=sess(new Date((bx||base)[(bx||base).length-1].t).getUTCHours());let d=s>=3?1:s<=-3?-1:0;const conf=Math.round(Math.min(96,Math.abs(s)/7*100*fc));
+const[sn,fc]=sess(new Date((bx||base)[(bx||base).length-1].t).getUTCHours());let d=s>=3?1:s<=-3?-1:0;let conf=Math.round(Math.min(96,Math.abs(s)/7*100*fc));
 if(mode=="scalp"&&a.atr<spread*3){d=0;note+="Volatility is too low compared with the spread for a scalp. "}
 if(d&&hi.length&&hi.every(k=>A[k].t==-d)){d=0;note+="Blocked: higher timeframes point the other way. "}
 const m=mode=="scalp"?{sl:1,a:1.2,b:2}:{sl:1.5,a:1.5,b:3},sd0=Math.max(a.atr*m.sl,spread*2),P=a.p,q8=a.C.slice(-8),sw=d>0?P-Math.min(...q8.map(z=>z.l)):Math.max(...q8.map(z=>z.h))-P,sd=Math.max(sd0*.8,Math.min(sd0*1.8,sw+a.atr*.2));
-const lv=d?{entry:P,sl:P-d*sd,tp1:P+d*sd*m.a,tp2:P+d*sd*m.b,rr1:m.a,rr2:m.b}:null;
-return{A,a,ent,hi,V,d,conf,s,note,lv,sn,P}}
+const Z=zonesFor(bx||base,a.atr);let lv=null;if(d){const o=refine(d,P,sd,a.atr,Z,m);conf=Math.max(0,Math.min(96,conf+o.conf));note+=o.note;if(o.block)d=0;else lv={entry:P,sl:o.sl,tp1:o.tp1,tp2:o.tp2,rr1:Math.abs(o.tp1-P)/Math.abs(P-o.sl),rr2:Math.abs(o.tp2-P)/Math.abs(P-o.sl)}}
+return{A,a,ent,hi,V,d,conf,s,note,lv,sn,P,Z}}
 function hist(extra){return new Promise((res,rej)=>{if(!okEP)return res([]);const w=new WebSocket(okEP[0]);let out=[],end=Math.floor(base[0].t/1000)-60,k=0;const ask=()=>w.send(JSON.stringify({[okEP[1]]:"frxXAUUSD",end,count:5000,style:"candles",granularity:60}));w.onopen=ask;w.onerror=()=>rej("history connection failed");w.onmessage=ev=>{const m=JSON.parse(ev.data);if(m.error){w.close();return rej(m.error.message)}if(m.candles){const R=m.candles.map(c=>({t:c.epoch*1000,o:+c.open,h:+c.high,l:+c.low,c:+c.close,v:1}));out=R.concat(out);end=m.candles[0].epoch-60;if(++k<extra&&R.length>=4000)ask();else{w.close();res(out)}}}})}
 async function runBt(data,prog){const step=mode=="scalp"?5:15,tmax=mode=="scalp"?120:480,T=[];let i=1200,c=0;
 while(i<data.length-2){bx=data.slice(Math.max(0,i-30000),i+1);let ev;try{ev=evaluate(true)}finally{bx=null}
@@ -139,7 +169,7 @@ if(sig&&!sig.done){const b=sig.d>0;if(b?P<=sig.sl:P>=sig.sl)fin("loss",-1);else 
 if(E.d&&E.conf>=55){if(sig&&!sig.done&&sig.d!=E.d&&E.conf>=70)fin("reversed",0);
 if((!sig||sig.done)&&Date.now()-last>(mode=="scalp"?18e4:6e5)){sig={...E.lv,d:E.d,conf:E.conf,ent:E.ent};last=Date.now();notify()}}}
 function render(){const a=E.a,P=E.P,dl=P-open0;$("#pr").textContent=F(P);$("#dl").innerHTML=`<span class="${dl>=0?"up":"dn"}">${dl>=0?"+":""}${F(dl)} (${F(dl/open0*100)}%)</span> <span class="mu">spread ${F(spread)}</span>`;
-$("#ss").textContent=E.sn;badges();
+$("#ss").textContent=E.sn;badges();$("#lc").innerHTML=EV.length?EV.map(e=>`<div class="row"><span>${e.x}</span><span class="mu">${new Date(e.t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</span></div>`).join(""):"Watching for new and broken levels…";
 const cl=E.d>0?"B":E.d<0?"S":"W",lb=E.d>0?"BUY":E.d<0?"SELL":"WAIT",act=sig&&!sig.done,L=act?sig:E.lv;
 $("#sc").innerHTML=`<div class="sg ${cl}"><div><span class="mu">${E.ent} entry · ${mode=="scalp"?"Scalp":"Normal"} mode</span><h2>${lb}</h2><span class="mu">${E.note||(E.d?"Trend, momentum and price level agree.":"Not enough agreement between indicators. Stay out.")}</span></div><div class="ring" style="--v:${E.conf}"><b>${E.conf}</b></div></div>`+
 (L?`<div class="lv"><div><span>Entry</span><b>${F(L.entry)}</b></div><div><span>Stop</span><b class="dn">${F(L.sl)}</b></div><div><span>Target 1</span><b class="up">${F(L.tp1)}</b></div><div><span>Target 2</span><b class="up">${F(L.tp2)}</b></div><div><span>Reward:risk</span><b>${L.rr1}–${L.rr2}</b></div></div>`:"")+
@@ -154,24 +184,34 @@ function risk(L){const b=+$("#bal").value||0,r=+$("#rp").value||0,$r=b*r/100;if(
 const sd=Math.abs(L.entry-L.sl),lot=$r/(sd*100);$("#rk").innerHTML=`<div class="row"><span>Money at risk</span><b>$${F($r)}</b></div><div class="row"><span>Stop distance</span><b>$${F(sd)}</b></div><div class="row"><span>Lot size (1 lot = 100 oz)</span><b>${F(lot,3)}</b></div><div class="row"><span>Reward at target 1</span><b class="up">$${F($r*L.rr1)}</b></div>`}
 const ld=()=>{try{return JSON.parse(localStorage.getItem("aurum_log"))||[]}catch(e){return[]}};
 function badges(){$("#fd").textContent=src+(stale()?" · market closed?":"");$("#fd").className="pill"+(src=="Deriv live"&&!stale()?" g":"");const k=src=="Deriv live"||src=="Reconnecting…"?"live":src.startsWith("Demo")?"demo":src=="Your CSV data"?"csv":"";document.querySelectorAll("#sr button").forEach(b=>b.classList.toggle("on",b.dataset.s==k))}
-function zoom(v){vis=Math.round(Math.max(15,Math.min(300,v)));if(E)off=Math.min(off,Math.max(0,E.a.n-15));draw()}
+function zoom(v){vis=Math.round(Math.max(4,Math.min(300,v)));if(E)off=Math.min(off,Math.max(0,E.a.n-15));draw()}
 function anim(){if(E&&!document.hidden){const t=performance.now();if(dp==null||Math.abs(dp-E.P)>5)dp=E.P;dp+=(E.P-dp)*.4;if(t-lt>120){lt=t;draw()}}requestAnimationFrame(anim)}
-function draw(){if(!E)return;const cv=$("#ch"),r=cv.getBoundingClientRect(),D=devicePixelRatio||1;cv.width=r.width*D;cv.height=r.height*D;const x=cv.getContext("2d");x.scale(D,D);
-const W=r.width,H=r.height,a=E.a,e=a.n-off,N=Math.min(vis,e),s=e-N,V=a.C.slice(s,e),css=getComputedStyle(document.documentElement),co=k=>css.getPropertyValue(k).trim(),act=sig&&!sig.done,L=act?sig:E.lv,lastV=e==a.n&&dp!=null;
+function draw(){if(!E)return;const cv=$("#ch"),r=cv.getBoundingClientRect(),D=devicePixelRatio||1;if(!r.width)return;cv.width=r.width*D;cv.height=r.height*D;const x=cv.getContext("2d");x.scale(D,D);
+const W=r.width,H=r.height,a=E.a,e=a.n-off,N=Math.max(2,Math.min(vis,e)),s=e-N,V=a.C.slice(s,e),css=getComputedStyle(document.documentElement),co=k=>css.getPropertyValue(k).trim(),act=sig&&!sig.done,L=act?sig:E.lv,lastV=e==a.n&&dp!=null,m=TFS[E.ent],P=E.P;
 if(lastV){const q={...V[N-1]};q.c=dp;q.h=Math.max(q.h,dp);q.l=Math.min(q.l,dp);V[N-1]=q}
 let hi=Math.max(...V.map(v=>v.h)),lo=Math.min(...V.map(v=>v.l));if(L&&off==0){hi=Math.max(hi,L.entry,L.sl,L.tp1,L.tp2);lo=Math.min(lo,L.entry,L.sl,L.tp1,L.tp2)}
-const pd=(hi-lo)*.05;hi+=pd;lo-=pd;const AW=54,y=v=>8+(H-24)*(1-(v-lo)/(hi-lo)),cw=(W-AW)/N,X=i=>i*cw+cw/2;
-x.font="11px 'IBM Plex Sans',sans-serif";x.strokeStyle=co("--ln");x.fillStyle=co("--mu");x.lineWidth=1;
-for(let i=0;i<5;i++){const v=lo+(hi-lo)*i/4;x.beginPath();x.moveTo(0,y(v));x.lineTo(W-AW,y(v));x.stroke();x.fillText(F(v),W-AW+6,y(v)+4)}
+const pd=(hi-lo)*.05;hi+=pd;lo-=pd;const AW=54,PW=LY.prof&&W>300?Math.min(72,W*.2):0,CW=W-AW-PW,y=v=>8+(H-24)*(1-(v-lo)/(hi-lo)),cw=CW/N,X=i=>i*cw+cw/2,rgb=(c,al)=>`rgba(${c},${al})`,UP="29,158,117",DN="216,90,48",F10="10px 'IBM Plex Sans',sans-serif";
+x.font="11px 'IBM Plex Sans',sans-serif";x.lineWidth=1;x.strokeStyle=co("--ln");x.fillStyle=co("--mu");
+for(let i=0;i<5;i++){const v=lo+(hi-lo)*i/4;x.beginPath();x.moveTo(0,y(v));x.lineTo(CW+PW,y(v));x.stroke();x.fillText(F(v),W-AW+6,y(v)+4)}
+if(LY.zones){let ly0=-99;[...E.Z].filter(z=>z.hi>lo&&z.lo<hi).sort((p,q)=>y(p.c)-y(q.c)).forEach(z=>{const ty=z.ty||(P>z.c?"S":"R"),c=ty=="S"?UP:DN,y1=y(z.hi),y2=y(z.lo),ly=y(z.c);x.fillStyle=rgb(c,[.1,.17,.26][z.dots-1]);x.fillRect(0,y1,CW,Math.max(2,y2-y1));x.strokeStyle=rgb(c,.55);x.beginPath();x.moveTo(0,ly);x.lineTo(CW,ly);x.stroke();
+if(ly-ly0>12){ly0=ly;x.fillStyle=rgb(c,1);x.font="500 "+F10;x.fillText(ty+" "+F(z.c)+" "+"●".repeat(z.dots)+" "+z.tfs,4,ly-3)}});x.font="11px 'IBM Plex Sans',sans-serif"}
+let fpn=0;if(LY.fp&&tk.length){const rs=Math.max(.1,nice(V.reduce((q,c)=>q+c.h-c.l,0)/N/8));fpn=cw>=46;
+const RW=V.map(c=>{const mp=new Map();for(let i=lb(c.t);i<tk.length&&tk[i].t<c.t+m*6e4;i++){const k=Math.round(tk[i].p/rs),o=mp.get(k)||{s:0,b:0};tk[i].d<0?o.s++:o.b++;mp.set(k,o)}return mp}),mt=Math.max(1,...RW.flatMap(q=>[...q.values()].map(o=>o.s+o.b)));
+RW.forEach((q,i)=>q.forEach((o,k)=>{const t=o.b+o.s,yy=y(k*rs+rs/2),hh=Math.max(1,y(k*rs-rs/2)-yy);x.fillStyle=rgb(o.b>=o.s?UP:DN,Math.min(.6,.12+.5*t/mt));x.fillRect(X(i)-cw*.45,yy,cw*.9,hh-.5);
+if(fpn&&hh>=9){x.fillStyle=co("--tx");x.font="9px 'IBM Plex Sans',sans-serif";x.textAlign="center";x.fillText(o.s+"×"+o.b,X(i),yy+hh-2);x.textAlign="left"}}));x.font="11px 'IBM Plex Sans',sans-serif"}
 const ln=(arr,c)=>{x.beginPath();x.strokeStyle=c;arr.slice(s,e).forEach((v,i)=>i?x.lineTo(X(i),y(v)):x.moveTo(X(i),y(v)));x.stroke()};
-x.lineWidth=1;ln(a.bu,co("--ln"));ln(a.bl,co("--ln"));
-V.forEach((c,i)=>{const u=c.c>=c.o;x.strokeStyle=x.fillStyle=u?co("--up"):co("--dn");x.beginPath();x.moveTo(X(i),y(c.h));x.lineTo(X(i),y(c.l));x.stroke();x.fillRect(X(i)-cw*.35,Math.min(y(c.o),y(c.c)),Math.max(1,cw*.7),Math.max(1,Math.abs(y(c.o)-y(c.c))))});
-x.lineWidth=1.6;ln(a.e20,co("--au"));ln(a.e50,co("--mu"));x.lineWidth=1;
-x.strokeStyle=co("--tx");x.globalAlpha=.5;x.setLineDash([2,3]);x.beginPath();x.moveTo(0,y(a.vw));x.lineTo(W-AW,y(a.vw));x.stroke();x.setLineDash([]);x.globalAlpha=1;
-if(L&&off==0)[["Entry",L.entry,"--tx"],["SL",L.sl,"--dn"],["TP1",L.tp1,"--up"],["TP2",L.tp2,"--up"]].forEach(q=>{x.strokeStyle=x.fillStyle=co(q[2]);x.setLineDash([5,4]);x.beginPath();x.moveTo(0,y(q[1]));x.lineTo(W-AW,y(q[1]));x.stroke();x.setLineDash([]);x.fillText(q[0],4,y(q[1])-3)});
-if(lastV){const c=V[N-1],col=c.c>=c.o?co("--up"):co("--dn"),py=y(dp);x.strokeStyle=x.fillStyle=col;x.setLineDash([3,3]);x.beginPath();x.moveTo(0,py);x.lineTo(W-AW,py);x.stroke();x.setLineDash([]);x.fillRect(W-AW,py-9,AW,18);x.fillStyle=co("--bg");x.fillText(F(dp),W-AW+4,py+4);x.fillStyle=col;x.globalAlpha=.5;x.beginPath();x.arc(X(N-1),py,4+3*Math.sin(performance.now()/250),0,7);x.fill();x.globalAlpha=1}
-x.fillStyle=co("--au");x.fillText("EMA20",4,H-4);x.fillStyle=co("--mu");x.fillText("EMA50 · dotted: VWAP · grey: Bollinger · pinch to zoom, drag to move",44,H-4)}
-function run(){E=evaluate();manage();render();draw()}
+if(LY.ema){ln(a.bu,co("--ln"));ln(a.bl,co("--ln"))}
+V.forEach((c,i)=>{const u=c.c>=c.o;x.strokeStyle=x.fillStyle=u?co("--up"):co("--dn");x.beginPath();x.moveTo(X(i),y(c.h));x.lineTo(X(i),y(c.l));x.stroke();x.fillRect(X(i)-cw*(fpn?.12:.35),Math.min(y(c.o),y(c.c)),Math.max(1,cw*(fpn?.24:.7)),Math.max(1,Math.abs(y(c.o)-y(c.c))))});
+if(LY.ema){x.lineWidth=1.6;ln(a.e20,co("--au"));ln(a.e50,co("--mu"));x.lineWidth=1;x.strokeStyle=co("--tx");x.globalAlpha=.5;x.setLineDash([2,3]);x.beginPath();x.moveTo(0,y(a.vw));x.lineTo(CW,y(a.vw));x.stroke();x.setLineDash([]);x.globalAlpha=1}
+if(PW){const rows=Math.max(10,Math.round((H-24)/5)),t0=V[0].t,t1=V[N-1].t+m*6e4,bs=(hi-lo)/rows,v=new Array(rows).fill(0);
+for(let i=base.length-1;i>=0;i--){const c=base[i];if(c.t+6e4<t0)break;if(c.t>=t1)continue;const q=Math.max(0,Math.floor((c.l-lo)/bs)),w=Math.min(rows-1,Math.floor((c.h-lo)/bs));if(w<q)continue;for(let k=q;k<=w;k++)v[k]+=1/(w-q+1)}
+const mv=Math.max(...v)||1,tot=v.reduce((p,c)=>p+c,0),pc=v.indexOf(mv);let l2=pc,h2=pc,ac=mv;while(ac<tot*.7&&(l2>0||h2<rows-1)){const u=h2<rows-1?v[h2+1]:-1,dn=l2>0?v[l2-1]:-1;if(u>=dn){h2++;ac+=u}else{l2--;ac+=dn}}
+v.forEach((q,k)=>{const yy=y(lo+(k+1)*bs),hh=y(lo+k*bs)-yy,w=q/mv*PW*.95;x.fillStyle=k==pc?"rgba(127,119,221,.85)":rgb("135,135,135",k>=l2&&k<=h2?.5:.28);x.fillRect(CW+PW-w,yy,w,Math.max(1,hh-.6))});
+x.font=F10;[[pc+.5,"POC"],[h2+1,"VAH"],[l2,"VAL"]].forEach(([k,t])=>{const yy=y(lo+k*bs);x.strokeStyle="rgba(127,119,221,.45)";x.setLineDash([3,3]);x.beginPath();x.moveTo(0,yy);x.lineTo(CW+PW,yy);x.stroke();x.setLineDash([]);x.fillStyle="rgb(127,119,221)";x.fillText(t,CW+3,yy-2)});x.font="11px 'IBM Plex Sans',sans-serif"}
+if(L&&off==0)[["Entry",L.entry,"--tx"],["SL",L.sl,"--dn"],["TP1",L.tp1,"--up"],["TP2",L.tp2,"--up"]].forEach(q=>{x.strokeStyle=x.fillStyle=co(q[2]);x.setLineDash([5,4]);x.beginPath();x.moveTo(0,y(q[1]));x.lineTo(CW,y(q[1]));x.stroke();x.setLineDash([]);x.fillText(q[0]+" "+F(q[1]),CW-92,y(q[1])-3)});
+if(lastV){const c=V[N-1],col=c.c>=c.o?co("--up"):co("--dn"),py=y(dp);x.strokeStyle=x.fillStyle=col;x.setLineDash([3,3]);x.beginPath();x.moveTo(0,py);x.lineTo(CW+PW,py);x.stroke();x.setLineDash([]);x.fillRect(W-AW,py-9,AW,18);x.fillStyle=co("--bg");x.fillText(F(dp),W-AW+4,py+4);x.fillStyle=col;x.globalAlpha=.5;x.beginPath();x.arc(X(N-1),py,4+3*Math.sin(performance.now()/250),0,7);x.fill();x.globalAlpha=1}
+x.fillStyle=co("--mu");x.font=F10;x.fillText("pinch to zoom · drag to move"+(LY.fp&&!tk.length?" · footprint: waiting for tick data":""),4,H-4)}
+function run(){E=evaluate();updZ(E.P,E.Z||[]);manage();render();draw()}
 function tick(){if(!live)return;const c=base[base.length-1];n++;const p=step(c.c);
 if(n%20==0){base.push({t:c.t+6e4,o:c.c,h:Math.max(c.c,p),l:Math.min(c.c,p),c:p,v:10});base.shift()}else{c.c=p;c.h=Math.max(c.h,p);c.l=Math.min(c.l,p);c.v+=2}
 spread=+(.18+.1*vol+Math.random()*.05).toFixed(2);run()}
@@ -193,8 +233,10 @@ ws.onerror=()=>{if(!got)fail("connection error")};
 ws.onclose=()=>{if(got){src="Reconnecting…";badges();setTimeout(()=>{att=0;connect()},3000)}};
 ws.onmessage=ev=>{const m=JSON.parse(ev.data);
 if(m.error){if(!got)fail(m.error.message||"error");return}
-if(m.msg_type=="candles"&&m.candles){const R=m.candles.map(c=>({t:c.epoch*1000,o:+c.open,h:+c.high,l:+c.low,c:+c.close,v:1}));if(R.length<300)return fail("only "+R.length+" candles");got=1;okEP=[u,key];clearTimeout(tm);base=R;open0=R[Math.max(0,R.length-1440)].c;src="Deriv live";if(!keep){sig=null;log=ld()}run()}
-else if(m.msg_type=="ohlc"&&got){const o=m.ohlc,t=(o.open_time||o.epoch)*1000,L=base[base.length-1],c={t,o:+o.open,h:+o.high,l:+o.low,c:+o.close,v:1};if(t==L.t)base[base.length-1]=c;else if(t>L.t){base.push(c);if(base.length>6000)base.shift()}run()}}}
+if(m.msg_type=="candles"&&m.candles){const R=m.candles.map(c=>({t:c.epoch*1000,o:+c.open,h:+c.high,l:+c.low,c:+c.close,v:1}));if(R.length<300)return fail("only "+R.length+" candles");got=1;okEP=[u,key];clearTimeout(tm);base=R;open0=R[Math.max(0,R.length-1440)].c;src="Deriv live";if(!keep){sig=null;log=ld()}run();ws.send(JSON.stringify({[key]:"frxXAUUSD",end:"latest",count:5000,style:"ticks",subscribe:1}));if(!hd){hd=1;hist(3).then(h=>{if(h.length){base=h.concat(base);run()}}).catch(()=>{})}}
+else if(m.msg_type=="history"&&m.history){const q=m.history;tk=[];let pr=0,dd=0;q.times.forEach((t,i)=>{const p=+q.prices[i];dd=p>pr?1:p<pr?-1:dd;pr=p;tk.push({t:t*1000,p,d:dd})})}
+else if(m.msg_type=="tick"&&m.tick){const p=+m.tick.quote,L=tk[tk.length-1];tk.push({t:m.tick.epoch*1000,p,d:L?(p>L.p?1:p<L.p?-1:L.d):0});if(tk.length>30000)tk.shift()}
+else if(m.msg_type=="ohlc"&&got){const o=m.ohlc,t=(o.open_time||o.epoch)*1000,L=base[base.length-1],c={t,o:+o.open,h:+o.high,l:+o.low,c:+o.close,v:1};if(t==L.t)base[base.length-1]=c;else if(t>L.t){base.push(c);if(base.length>40000)base.shift()}run()}}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(src=="Deriv live"||src=="Reconnecting…")){att=0;connect();wl()}});
 
 function setup(){$("#tf").innerHTML=Object.keys(TFS).map(k=>`<button data-t="${k}" class="${k==tf?"on":""}">${k}</button>`).join("");
@@ -204,7 +246,7 @@ const ti=()=>{$("#th").textContent=getComputedStyle(document.documentElement).co
 $("#th").onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).colorScheme=="dark";r.dataset.theme=d?"light":"dark";ti();draw()};ti();matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{ti();E&&draw()});
 $("#al").onclick=e=>{alerts=!alerts;e.target.textContent=alerts?"Alerts ON":"Alerts OFF";e.target.className=alerts?"on":"off";if(alerts)notify()};
 $("#bal").oninput=$("#rp").oninput=()=>risk(sig&&!sig.done?sig:E.lv);
-$("#bb").onclick=bt;$("#fl").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const m=csv(t);$("#ms").textContent=m;if(!m){sig=null;log=[];run()}})};
+$("#ft").innerHTML=$("#tf").innerHTML;$("#ft").onclick=$("#tf").onclick;$("#ly").onclick=()=>{$("#lp").hidden=!$("#lp").hidden;draw()};$("#lp").onchange=e=>{LY[e.target.dataset.l]=e.target.checked?1:0;draw()};$("#fsb").onclick=()=>{fs=!fs;$("#cc").classList.toggle("fs",!!fs);document.body.classList.toggle("nf",!!fs);$("#fsb").textContent=fs?"Exit":"Full screen";if(fs)wl();setTimeout(draw,60)};$("#bb").onclick=bt;$("#fl").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const m=csv(t);$("#ms").textContent=m;if(!m){sig=null;log=[];run()}})};
 $("#sr").onclick=e=>{const k=e.target.dataset.s;if(!k)return;$("#ms").textContent="";if(k=="csv"){$("#fl").click();return}if(ws){ws.onclose=null;ws.close();ws=null}clearTimeout(tm);sig=null;log=[];if(k=="demo"){seed();live=true;src="Demo (simulated)";run()}else{att=0;connect()}};
 const cvs=$("#ch"),pt=new Map();let pd0=0,vs0=0,px=0;
 cvs.onpointerdown=e=>{cvs.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);px=0;if(pt.size==2){const[a,b]=[...pt.values()];pd0=Math.hypot(a[0]-b[0],a[1]-b[1]);vs0=vis}};
@@ -216,6 +258,6 @@ cvs.addEventListener("wheel",e=>{e.preventDefault();zoom(vis*(e.deltaY>0?1.1:.9)
 cvs.ondblclick=()=>{vis=70;off=0;draw()};
 $("#zi").onclick=()=>zoom(vis*.8);$("#zo").onclick=()=>zoom(vis*1.25);$("#zr").onclick=()=>{vis=70;off=0;draw()};
 addEventListener("resize",()=>E&&draw())}
-function sync(){document.querySelectorAll("#tf button").forEach(b=>{b.classList.toggle("on",b.dataset.t==(mode=="scalp"?"M1":tf));b.disabled=mode=="scalp"});document.querySelectorAll("#md button").forEach(b=>b.classList.toggle("on",b.dataset.m==mode))}
+function sync(){document.querySelectorAll("#tf button,#ft button").forEach(b=>{b.classList.toggle("on",b.dataset.t==(mode=="scalp"?"M1":tf));b.disabled=mode=="scalp"});document.querySelectorAll("#md button").forEach(b=>b.classList.toggle("on",b.dataset.m==mode))}
 seed();setup();sync();run();setInterval(tick,700);connect();wl();anim();
 </script></body></html>
